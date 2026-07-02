@@ -1,0 +1,923 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "category": 1,
+      "questionText": "岡山市にある島だよ。",
+      "correctAnswer": "犬島",
+      "hints": ["直島", "鬼ヶ島", "女木島"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 2,
+      "category": 1,
+      "questionText": "岡山駅のショッピングセンターだよ。",
+      "correctAnswer": "さんすて",
+      "hints": ["くまさん", "ことさん", "さんぽーろ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 3,
+      "category": 3,
+      "questionText": "ソース味の焼き飯やピラフのような料理なんだ。おいしいよ！",
+      "correctAnswer": "えびめし",
+      "hints": ["えびそば", "えびせん", "いせえび"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 4,
+      "category": 1,
+      "questionText": "岡山から鳥取まで続く国道だよ。",
+      "correctAnswer": "国道53号線",
+      "hints": ["国道51号線", "国道52号線", "国道54号線"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 5,
+      "category": 1,
+      "questionText": "名前は、鬼退治に向かう時に、戦勝を祈願して金の甲を山中に埋めたという伝説からきているんだ。テレビの電波はここから出ていたりもするよ。",
+      "correctAnswer": "金甲山",
+      "hints": ["銀甲山", "銅甲山", "鉄甲山"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 6,
+      "category": 3,
+      "questionText": "巻いた布をかたどったお菓子だよ。東京の方に、同じ地名のところがあるんだよねー。",
+      "correctAnswer": "調布",
+      "hints": ["三鷹", "布田", "国領"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 7,
+      "category": 1,
+      "questionText": "岡山の街の中にあるお城だよ。太陽の光にてらされると、カラスの羽の色のように見えるから、うじょうってよばれているんだ。",
+      "correctAnswer": "烏城",
+      "hints": ["燕城", "白鷺城", "鳩城"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 8,
+      "category": 3,
+      "questionText": "デミグラスソースをかけたカツ丼だよ。おいしいよ！",
+      "correctAnswer": "デミカツ丼",
+      "hints": ["みそカツ丼", "ソースカツ丼", "煮カツ丼"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 9,
+      "category": 2,
+      "questionText": "経団連という組織の会長を努めたことのある偉い人なんだ。でも、偉くても質素な生活をずっと続けていたんだって。",
+      "correctAnswer": "土光敏夫",
+      "hints": ["メザシの土光", "タイの土光", "イワシの土光", "ヒラメの土光", "サワラの土光"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 10,
+      "category": 4,
+      "questionText": "「すごい」という意味の方言だよ。",
+      "correctAnswer": "ぼっけぇ",
+      "hints": ["ほっけぇ", "ぱっけぇ", "ぱっはぇ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 11,
+      "category": 4,
+      "questionText": "夏に踊るお祭りだよ。",
+      "correctAnswer": "うらじゃ",
+      "hints": ["じぇじぇ", "おらおら", "おらじゃ", "おもてじゃ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 12,
+      "category": 1,
+      "questionText": "日本三大名園なんだ。タンチョウもいるよ。",
+      "correctAnswer": "後楽園",
+      "hints": ["甲子園", "西武園", "兼六園"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 13,
+      "category": 3,
+      "questionText": "さいきん有名になった岡山の名物料理なんだ。",
+      "correctAnswer": "豚蒲焼",
+      "hints": ["牛蒲焼", "鰻蒲焼", "鶏蒲焼"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 14,
+      "category": 2,
+      "questionText": "岡山県のマスコットキャラクターだよ。もともとは、晴れの国おかやま国体大会マスコットとしてデビューしたんだ。",
+      "correctAnswer": "ももっち",
+      "hints": ["キビタン", "くまモン", "ももクロ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 15,
+      "category": 1,
+      "questionText": "児島湾をしめきって作られた人造湖なんだ。",
+      "correctAnswer": "児島湖",
+      "hints": ["室谷池", "満濃池", "あさひ湖"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 16,
+      "category": 1,
+      "questionText": "岡山三大河川の一つなんだ。北海道のまちに同じ名前のところがあるよ。",
+      "correctAnswer": "旭川",
+      "hints": ["札幌", "小樽", "函館", "釧路"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 17,
+      "category": 1,
+      "questionText": "「かなやま」って読むんだよ。山があるんだよね。招き猫美術館とか金山寺というお寺もあるよ。名古屋にも金山駅というJRと名鉄と地下鉄が乗り入れる大きな駅があるんだよ。",
+      "correctAnswer": "金山",
+      "hints": ["銀山", "守山", "犬山"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 18,
+      "category": 1,
+      "questionText": "大学や高校に近い駅があるよ。",
+      "correctAnswer": "法界院",
+      "hints": ["双界院", "世界院", "平等院"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 19,
+      "category": 1,
+      "questionText": "岡山にある地名だよ。門田の屋敷町という意味なんだって。三友寺や国清寺、玉井宮東照宮など、池田家に由来のある寺や神社があって、今は住宅街なんだよ。岡山電気軌道の駅もあるよ。",
+      "correctAnswer": "門田屋敷",
+      "hints": ["武家屋敷", "侍屋敷", "公家屋敷"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 20,
+      "category": 3,
+      "questionText": "岡山を代表するお米の銘柄なんだ。",
+      "correctAnswer": "朝日米",
+      "hints": ["夕日米", "ななつぼし", "ゆめぴりか"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 21,
+      "category": 1,
+      "questionText": "岡山にある動物園だよ。",
+      "correctAnswer": "池田動物園",
+      "hints": ["上野動物園", "円山動物園", "東山動物園"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 22,
+      "category": 4,
+      "questionText": "岡山名産の陶器だよ。ものすごーく古くから作られているんだ。",
+      "correctAnswer": "備前焼",
+      "hints": ["明石焼", "どんどん焼", "ちょぼ焼"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 23,
+      "category": 4,
+      "questionText": "伝統的なうちわだよ。300年前の江戸時代に武士の内職として作られていたんだって。",
+      "correctAnswer": "撫川うちわ",
+      "hints": ["丸亀うちわ", "房州うちわ", "越生うちわ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 24,
+      "category": 1,
+      "questionText": "ももたろうのももが流れてきた川、っていわれてるんだよ。",
+      "correctAnswer": "笹ヶ瀬川",
+      "hints": ["柳瀬川", "奥入瀬川", "渡良瀬川"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 25,
+      "category": 1,
+      "questionText": "ゴールデンウィークには、こいのぼりがたくさん空を泳ぐんだよ。",
+      "correctAnswer": "吉備津彦神社",
+      "hints": ["大國魂神社", "厳島神社", "鷲宮神社"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 26,
+      "category": 1,
+      "questionText": "間違えてないよね？岡山だよ。",
+      "correctAnswer": "岡山",
+      "hints": ["香川", "高松", "広島", "鳥取", "出雲", "坂出"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 27,
+      "category": 1,
+      "questionText": "地名だよ。高校とかあるよ。",
+      "correctAnswer": "大安寺",
+      "hints": ["中安寺", "小安寺", "通安寺"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 28,
+      "category": 4,
+      "questionText": "岡山のバス会社だよ。",
+      "correctAnswer": "両備バス",
+      "hints": ["はとバス", "ちゅうバス", "阿寒バス"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 29,
+      "category": 3,
+      "questionText": "自分の家のごはんを食べきってもまだ足りないから、隣の家からご飯を借りてこないといけないぐらいおいしい、という意味で「まま（ご飯）かり」という名前なんだって。",
+      "correctAnswer": "ままかり",
+      "hints": ["ままどおる", "ちちかり", "ははかり"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 30,
+      "category": 1,
+      "questionText": "地名だよ。せのお、って読むんだ。",
+      "correctAnswer": "妹尾",
+      "hints": ["妹頭", "妹羽", "姉妹"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 31,
+      "category": 3,
+      "questionText": "岡山のお土産で有名なんだよ。でも、北海道にも「日本一きびだんご」というお菓子があるよ。四角なんだけどね。",
+      "correctAnswer": "きび団子",
+      "hints": ["いきなり団子", "だんご３兄弟", "笹だんご"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 32,
+      "category": 2,
+      "questionText": "岡山市の豊かな水を表現している、水滴のかたちをした岡山市のキャラクターだよ。「ミコロ」の「ミ」は、水の「ミ」からもらったんだよ。",
+      "correctAnswer": "ミコロ",
+      "hints": ["カパル", "ニーラ", "にしこくん"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 33,
+      "category": 2,
+      "questionText": "岡山市の美しい緑を表現している、葉っぱのかたちをした岡山市のキャラクターだよ。「ハコロ」の「ハ」は、葉っぱの「ハ」からもらったんだよ。",
+      "correctAnswer": "ハコロ",
+      "hints": ["トリピー", "コバトン", "メジロン"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 34,
+      "category": 2,
+      "questionText": "岡山県のキャラクターだよ。",
+      "correctAnswer": "うらっち",
+      "hints": ["わこうっち", "びわっち", "しほろっち"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 35,
+      "category": 2,
+      "questionText": "岡山県警察のマスコットキャラクターだよ。",
+      "correctAnswer": "ももかちゃん",
+      "hints": ["ふっかちゃん", "ほっとちゃん", "いつきちゃん", "ゆう子ちゃん"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 36,
+      "category": 1,
+      "questionText": "岡山市街を見渡せる、日当たりのよい半田山ってところにある植物園だよ。",
+      "correctAnswer": "半田山植物園",
+      "hints": ["小石川植物園", "牧野植物園", "神代植物公園"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 37,
+      "category": 1,
+      "questionText": "岡山駅からシンフォニーホールの方向へまーっすぐ伸びた大きな道だよ。",
+      "correctAnswer": "桃太郎大通り",
+      "hints": ["日本大通り", "平和大通り", "大通公園", "きびだんご大通り"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 38,
+      "category": 1,
+      "questionText": "岡山市内の中心部にある西川の周りにある公園だよ。散歩すると気持ちいいよ。",
+      "correctAnswer": "西川緑道公園",
+      "hints": ["境川緑道公園", "金沢緑道公園", "青海緑道公園"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 39,
+      "category": 2,
+      "questionText": "総理大臣になった政治家だよ。「話せば分かる」という言葉が有名なひとなんだ。",
+      "correctAnswer": "犬養毅",
+      "hints": ["鈴木喜三郎", "鳩山一郎", "西園寺公望"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 40,
+      "category": 2,
+      "questionText": "江戸時代の備前岡山藩初代藩主なんだって。",
+      "correctAnswer": "池田光政",
+      "hints": ["九鬼嘉隆", "毛利輝元", "別所長治"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 41,
+      "category": 2,
+      "questionText": "戦国武将だよ。",
+      "correctAnswer": "宇喜多直家",
+      "hints": ["脇坂安治", "前田利家", "木戸孝允"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 42,
+      "category": 2,
+      "questionText": "小説家だよ。すっごく岡山と鉄道のことが好きな人だったんだ。",
+      "correctAnswer": "内田百間",
+      "hints": ["夏目伸六", "赤瀬川原平", "鈴木三重吉"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 43,
+      "category": 2,
+      "questionText": "小説家だよ。「博士の愛した数式」とか、有名な小説を書いた人なんだ。",
+      "correctAnswer": "小川洋子",
+      "hints": ["遙洋子", "荻野目洋子", "南田洋子"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 44,
+      "category": 2,
+      "questionText": "今はタレントさんだけど、元は体操のオリンピック選手だったんだよ。1984年のロサンゼルスオリンピック大会で金・銀・銅、それぞれのメダルをもらったんだ。すごいよね。",
+      "correctAnswer": "森末慎二",
+      "hints": ["佐藤弘道", "池谷幸雄", "米田功"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 45,
+      "category": 2,
+      "questionText": "元プロ野球選手の俳優さんで、悪役商会のリーダーなんだよ。",
+      "correctAnswer": "八名信夫",
+      "hints": ["河島英五", "橋幸夫", "井上克一"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 46,
+      "category": 2,
+      "questionText": "NHKのアナウンサーさんだよ。",
+      "correctAnswer": "井上あさひ",
+      "hints": ["有働由美子", "久保純子", "鹿島綾乃"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 47,
+      "category": 2,
+      "questionText": "俳優さんだよ。ミュージシャンの甲本ヒロトさんの弟さんなんだ。",
+      "correctAnswer": "甲本雅裕",
+      "hints": ["三谷幸喜", "田村正和", "西村雅彦"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 48,
+      "category": 2,
+      "questionText": "映画監督だよ。",
+      "correctAnswer": "内田吐夢",
+      "hints": ["宮崎吐夢", "小津安二郎", "草凪吐夢"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 49,
+      "category": 2,
+      "questionText": "工業デザイナーさんだよ。九州新幹線800系とか、JR九州の寝台列車「ななつ星in九州」、富士急行の「富士登山電車」、岡山電気軌道の9200形電車(MOMO)をデザインした人なんだ。",
+      "correctAnswer": "水戸岡鋭治",
+      "hints": ["深澤直人", "山中俊治", "柳宗理"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 50,
+      "category": 2,
+      "questionText": "ミュージシャンだよ。THE BLUE HEARTSというバンドをやっていたんだ。リンダリンダー♪",
+      "correctAnswer": "甲本ヒロト",
+      "hints": ["真島昌利", "野田秀樹", "勝俣州和"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 51,
+      "category": 2,
+      "questionText": "ファッションデザイナーさんだよ。VANというブランドを立ち上げた人なんだ。「メンズファッションの神様」と呼ばれてたんだって。",
+      "correctAnswer": "石津謙介",
+      "hints": ["三宅一生", "山本寛斎", "高田賢三"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 52,
+      "category": 3,
+      "questionText": "ほどよい甘さのこしあんに、小麦粉と甘酒を加えた薄皮をかぶせた蒸しまんじゅうなんだ。お土産にすごくよろこばれているんだよ。本店にしかない、かわいいパッケージがあるよ。",
+      "correctAnswer": "大手まんぢゅう",
+      "hints": ["金時まんぢゅう", "もみじまんぢゅう", "十万石まんぢゅう"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 53,
+      "category": 4,
+      "questionText": "岡山と高松を結ぶ、JRの快速列車だよ。瀬戸大橋を渡るんだ。",
+      "correctAnswer": "マリンライナー",
+      "hints": ["TJライナー", "おはようライナー", "弾丸ライナー", "おやすみライナー"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 54,
+      "category": 4,
+      "questionText": "岡山が本店の紳士服チェーンなんだよ。",
+      "correctAnswer": "紳士服はるやま",
+      "hints": ["洋服の青山", "紳士服のコナカ", "洋服の青木"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 55,
+      "category": 4,
+      "questionText": "「ひらしょく」って呼ばれることがあるんだよ。ドライブイン、、、いや大きな食堂かな。",
+      "correctAnswer": "平田食事センター",
+      "hints": ["平田土産センター", "平田バッティングセンター", "平田スポーツセンター"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 56,
+      "category": 3,
+      "questionText": "江戸時代に出された、汁もの以外におかずはひとつだけしか食べてはならないという「一汁一菜令」に反発して、いろいろ考えて生まれた料理がばら寿司といわれているんだよ。",
+      "correctAnswer": "ばら寿司",
+      "hints": ["柿の葉寿司", "なれずし", "ふなずし"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 57,
+      "category": 1,
+      "questionText": "岡山城のそばにある美術館だよ。",
+      "correctAnswer": "林原美術館",
+      "hints": ["森美術館", "地中美術館", "灸まん美術館"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 58,
+      "category": 4,
+      "questionText": "岡山の市内で自転車を貸してくれるサービスだよ。同じ所に返さなくても良いから便利だよ。",
+      "correctAnswer": "ももちゃり",
+      "hints": ["ままちゃり", "痛チャリ", "さいチャリ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 59,
+      "category": 3,
+      "questionText": "岡山で作られている代表的なお米の銘柄だよ。お酒の原料としてすごく人気なんだ",
+      "correctAnswer": "雄町米",
+      "hints": ["初雫", "たかね錦", "吟の夢"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 60,
+      "category": 1,
+      "questionText": "最上稲荷の参道沿いは、お正月にものすごーく混んでしまうから、一日早くおおみそか（12月31日）に年賀状が配達されるんだよ",
+      "correctAnswer": "最上稲荷",
+      "hints": ["箭弓稲荷", "笠間稲荷", "豊川稲荷", "伏見稲荷"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 61,
+      "category": 1,
+      "questionText": "亀の形をした岩がご神体で、海に面した神社なんだ。",
+      "correctAnswer": "亀石神社",
+      "hints": ["釣石神社", "穴石神社", "裸石神社"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 62,
+      "category": 2,
+      "questionText": "マラソンランナーで、オリンピックで銀メダルと銅メダルをとった選手なんだよ。桃太郎スタジアムに銅像があるよ。",
+      "correctAnswer": "有森裕子",
+      "hints": ["高橋尚子", "松野明美", "浅利純子"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 63,
+      "category": 2,
+      "questionText": "日本人女性初のオリンピックメダリストなんだよ。",
+      "correctAnswer": "人見絹枝",
+      "hints": ["前畑秀子", "前畑秀子", "寺尾正", "寺尾文"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 64,
+      "category": 2,
+      "questionText": "1964年の東京オリンピックに出場して、「ミミ」のニックネームで人気があった水泳選手なんだよ。",
+      "correctAnswer": "木原光知子",
+      "hints": ["石井好子", "橋田壽賀子", "岸惠子"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 65,
+      "category": 1,
+      "questionText": "「鳴釜の神事」っていう、お釜のなる音で運勢を占うことがおこなわれているんだ。",
+      "correctAnswer": "吉備津神社",
+      "hints": ["花園神社", "武田神社", "三峯神社"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 66,
+      "category": 1,
+      "questionText": "日本で第4位の大きさの古墳（古いお墓）なんだ。",
+      "correctAnswer": "造山古墳",
+      "hints": ["大仙陵古墳", "高松塚古墳", "キトラ古墳"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 67,
+      "category": 4,
+      "questionText": "岡山にある女子バレーボールクラブチームだよ。",
+      "correctAnswer": "シーガルズ",
+      "hints": ["スプリングス", "レッドロケッツ", "マーヴェラス", "クインシーズ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 68,
+      "category": 3,
+      "questionText": "日生で食べられるカキ入りのお好み焼きなんだ。",
+      "correctAnswer": "カキオコ",
+      "hints": ["ナシオコ", "オコオコ", "マメオコ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 69,
+      "category": 3,
+      "questionText": "こんがり香ばしく焼き上げたあっさり塩味で食べやすい一口サイズのビスケットだよ。昔からあるお菓子なんだ。",
+      "correctAnswer": "シガーフライ",
+      "hints": ["フライクロス", "シザーハンズ", "シガーブレッド"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 70,
+      "category": 3,
+      "questionText": "岡山のご当地パンなんだ。岡山の人は、１度はたべたことがあると思うよ。",
+      "correctAnswer": "バナナクリームロール",
+      "hints": ["キウイクリームロール", "みかんクリームロール", "マンゴークリームロール"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 71,
+      "category": 4,
+      "questionText": "西大寺で毎年2月の第3土曜日に開催されるお祭りなんだ。宝木(しんぎ)をもらうといいことがある、ということですごく盛り上がるんだよ。",
+      "correctAnswer": "はだか祭り",
+      "hints": ["洞窟祭り", "着物祭り", "はきもの祭り"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 72,
+      "category": 3,
+      "questionText": "「備南の千両なす」は、すごく品質が良くて人気があるんだ。",
+      "correctAnswer": "千両なす",
+      "hints": ["一両なす", "百両なす", "万両なす"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 73,
+      "category": 4,
+      "questionText": "電車でGO! プロフェッショナル2 では、瀬戸大橋線の電車を運転できるんだよ！",
+      "correctAnswer": "電車でGO!プロフェッショナル2",
+      "hints": ["電車でGO!FINAL", "電車でGO!2高速編", "電車でGO!3通勤編"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 74,
+      "category": 1,
+      "questionText": "岡山コンベンションセンターといって、岡山駅西口のそばにあるんだよ。",
+      "correctAnswer": "ママカリフォーラム",
+      "hints": ["白桃フォーラム", "ばら寿司フォーラム", "い草フォーラム"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 75,
+      "category": 4,
+      "questionText": "昔、大元駅から岡山港まで走っていた電車なんだよ。今は面影もないと思うんだけどね。",
+      "correctAnswer": "岡山臨港鉄道",
+      "hints": ["岡山登山鉄道", "岡山臨海鉄道", "岡山市営地下鉄"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 76,
+      "category": 4,
+      "questionText": "岡山が本社のカフェチェーンだよ。チョコクロワッサンが有名なんだ。",
+      "correctAnswer": "サンマルクカフェ",
+      "hints": ["エクセルシオールカフェ", "スターバックスコーヒー", "タリーズコーヒー"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 77,
+      "category": 4,
+      "questionText": "お菓子を作っている会社だよ。「ジューC」「マスカットキャンディ」「さくさくぱんだ」とかが有名だよ。",
+      "correctAnswer": "カバヤ食品",
+      "hints": ["エバラ食品", "エスビー食品", "いなば食品"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 78,
+      "category": 1,
+      "questionText": "岡山操車場跡地公園内に作られた、多目的ドームだよ。",
+      "correctAnswer": "岡山ドーム",
+      "hints": ["東京ドーム", "白桃ドーム", "福岡ドーム", "山口ドーム"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 79,
+      "category": 1,
+      "questionText": "岡山駅西口のそばにある商店街だよ。職を失った武士が、藩から与えられた奉還金を元手にこの地で商売を始めたのがはじまりなんだって。",
+      "correctAnswer": "奉還町商店街",
+      "hints": ["粉浜商店街", "七日町商店街", "粡町通り商店街"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 80,
+      "category": 4,
+      "questionText": "「ここへ来て」という意味の方言だよ。",
+      "correctAnswer": "こけーけー",
+      "hints": ["みーんみーん", "ほーほけきょ", "つくづくほーし"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 81,
+      "category": 4,
+      "questionText": "岡山にある大学だよ。岡山商大前というバス停があるよ。",
+      "correctAnswer": "岡山商科大学",
+      "hints": ["岡山法科大学", "岡山歯科大学", "岡山薬科大学"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 82,
+      "category": 4,
+      "questionText": "岡山の大きなデパートだよ。岡山本店とつながっているバスセンターは、全国でいちばんさいしょにできたデパート接続型バスターミナルなんだって。",
+      "correctAnswer": "天満屋",
+      "hints": ["満点屋", "丸井今井", "マルカン百貨店"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 83,
+      "category": 4,
+      "questionText": "一番最初にぐっと力を入れて文字を際立たせる部分なんだけど、「うったて」はうったてだよねー。",
+      "correctAnswer": "うったて",
+      "hints": ["はらい", "とめ", "はね"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 84,
+      "category": 4,
+      "questionText": "岡山にある大学だよ。山の上にあるんだ。坂がものすごーく急なんだよ。",
+      "correctAnswer": "岡山理科大学",
+      "hints": ["岡山法科大学", "岡山歯科大学", "岡山薬科大学"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 85,
+      "category": 2,
+      "questionText": "明治時代の植物学者さんなんだ。2000年以上前の古代のハスの実を見つけて花を咲かせたことから、このハスを大賀ハスと呼んでいるんだよ。",
+      "correctAnswer": "大賀一郎",
+      "hints": ["山本一郎", "鈴木一郎", "財津一郎"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 86,
+      "category": 2,
+      "questionText": "明治時代から大正時代にかけての日本の歌舞伎や映画で活躍していた役者さんで、日本最初の映画スターといわれているんだよ。",
+      "correctAnswer": "尾上松之助",
+      "hints": ["マキノ雅弘", "笑福亭松之助", "尾上松也"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 87,
+      "category": 1,
+      "questionText": "旭川にかかる橋だよ。１連の鋼橋に９連の鉄筋コンクリートローゼ橋が連なっている珍しい形式の橋なんだよ。それも昭和１７年に開通したんだ。遠足とかに行ったりしなかった？",
+      "correctAnswer": "大原橋",
+      "hints": ["河童橋", "桃介橋", "青雲橋"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 88,
+      "category": 1,
+      "questionText": "地名だよ。「たまがし」って読むんだ。近くに大原橋があるよ。",
+      "correctAnswer": "玉柏",
+      "hints": ["玉霞", "玉名", "児玉"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 89,
+      "category": 4,
+      "questionText": "岡山市内にあるボウリング場だよ。",
+      "correctAnswer": "フェアレーン",
+      "hints": ["オカレーン", "リバーシブルレーン", "スカイレーン"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 90,
+      "category": 1,
+      "questionText": "岡山市の南の方の地域だよ。「こうなん」って読むんだ。飛行場があるよ。「玉野光南高校」とは漢字がちょっと違うんだよ。たまに間違える人がいるんだけど。",
+      "correctAnswer": "岡南",
+      "hints": ["港南", "江南", "甲南", "興南"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 91,
+      "category": 4,
+      "questionText": "岡山県の高校生を主人公としたアニメなんだ。一部の人にはすっごく人気だったんだって。",
+      "correctAnswer": "天地無用!",
+      "hints": ["焼き肉定食!", "天変地異!", "天下泰平"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 92,
+      "category": 4,
+      "questionText": "以前放映していた、NHKの朝の連続テレビ小説だよ。主人公のあぐりさんが岡山出身なんだって",
+      "correctAnswer": "あぐり",
+      "hints": ["つばさ", "あまちゃん", "おしん", "てっぱん"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 93,
+      "category": 4,
+      "questionText": "岡山空港のすぐそばにあるリゾート施設だよ。",
+      "correctAnswer": "レスパール藤ヶ鳴",
+      "hints": ["リゾナーレ藤ヶ鳴", "ガスパール藤ヶ鳴", "オスパール藤ヶ鳴"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 94,
+      "category": 3,
+      "questionText": "サクラエビの仲間、アキアミと大根を一緒に炊いた岡山の郷土料理なんだよ。水を一切使わずに炊くのがポイントなんだって。",
+      "correctAnswer": "あみ大根",
+      "hints": ["ぶり大根", "鮭大根", "鶏大根"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 95,
+      "category": 3,
+      "questionText": "明治時代に豊作を祈っておどった盆踊りが、まるでイネの穂にむらがるすずめのようだった、と言われたことからイメージをして作られたお菓子なんだ。",
+      "correctAnswer": "むらすずめ",
+      "hints": ["まちすずめ", "としすずめ", "みちすずめ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 96,
+      "category": 3,
+      "questionText": "半円形のドームのような形をしたおとうふだよ。沖縄地方にも「じーまーみ豆腐」という名前で同じようなものがあるよ。",
+      "correctAnswer": "ピーナッツ豆腐",
+      "hints": ["くるみ豆腐", "アーモンド豆腐", "チョコレート豆腐"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 97,
+      "category": 3,
+      "questionText": "グリーンピースの品種のひとつであるアラスカ豆でつくる豆ごはんだよ。さやから豆を取り出すのが、楽しいよね。",
+      "correctAnswer": "アラスカごはん",
+      "hints": ["シベリアごはん", "南極ごはん", "ノルウェーごはん"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 98,
+      "category": 3,
+      "questionText": "トマト味の焼きそばみたいなんだけどね。なんだか、なつかしの味がするんだ。昭和の岡山で、スパゲティといえばこれだったんだよ。",
+      "correctAnswer": "クルードスパゲティ式めん",
+      "hints": ["五木のナポリ風スパゲティ", "ゆでソフトスパゲッティ式めん", "マルメイナポリタン"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 99,
+      "category": 2,
+      "questionText": "水墨画がものすごーく上手なお坊さんだよ。小さいころ、絵ばっかり描いて全然勉強をしなかったので、オショウさんがおこってお寺のお堂に雪舟さんを縛り付けたんだけど、自分の涙を使って親指の足で描いたネズミが、まるで生きているみたいだった、という伝説が残っているよ。",
+      "correctAnswer": "雪舟",
+      "hints": ["玉澗", "明兆", "夏珪", "如拙"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 100,
+      "category": 4,
+      "questionText": "ぼくのことだよ。まさか、間違えていないよね？？",
+      "correctAnswer": "桃太郎",
+      "hints": ["金太郎", "キンタロー。", "浦島太郎", "ウルトラマンタロウ"],
+      "detail": "",
+      "optionUrl": ""
+    },
+    {
+      "id": 101,
+      "category": 2,
+      "questionText": "小学館を創業した人なんだ。今も表町にある本屋さん（吉田書店）に勤めていたんだって。",
+      "correctAnswer": "相賀武夫",
+      "hints": ["三木武夫", "広瀬武夫", "佐藤武夫"],
+      "detail": "",
+      "optionUrl": ""
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "totalQuestions": 101,
+    "categories": [
+      {"id": 1, "name_ja": "土地", "name_en": "Place"},
+      {"id": 2, "name_ja": "人物", "name_en": "Person"},
+      {"id": 3, "name_ja": "食べ物", "name_en": "Food"},
+      {"id": 4, "name_ja": "銘品その他", "name_en": "Famous thing"}
+    ]
+  }
+}

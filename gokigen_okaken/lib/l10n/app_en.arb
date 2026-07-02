@@ -1,0 +1,67 @@
+{
+  "@@locale": "en",
+  "appTitle": "Okaken - Okayama Quiz Game",
+  "aboutApp": "About",
+  "shareContent": "Share...",
+
+  "_appDescription": {
+    "description": "Application description"
+  },
+  "title_startInformation": "Touch screen to play!",
+  "title_btnInstruction": "Instructions",
+  "game_readyInformation": "Ready?",
+  "game_goInformation": "Go!",
+  "game_finishInformation": "Finish!",
+  "game_showDetailInformation": "Details...",
+  "game_score": "Score: ",
+  "game_pts": "pts",
+
+  "_resultTitle": {
+    "description": "Result screen title"
+  },
+  "result_title": "Result",
+  "detail_answertime": "Time to answer: ",
+  "detail_unit_answertime": "sec",
+  "detail_message_to_show": "********",
+  "detail_message_url": "Ref:",
+  "detail_title_answertime": "Time to answer",
+
+  "_gameInstruction_Start": {
+    "description": "Game instruction start"
+  },
+  "gameInstruction_001": "Hello! I'm MOMOTARO. Let me introduce this app.",
+  "gameInstruction_002": "Some words will appear, then you choose the most related word to Okayama.",
+  "gameInstruction_003": "Then you choose a most deep relationship word at OKAYAMA.",
+  "gameInstruction_004": "Please choice a correct answer.",
+  "gameInstruction_005": "Do your best!",
+  "gameInstruction_006": "After that, I will show you your OKAYAMA-RYOKU!",
+  "gameInstruction_007": "Good luck!",
+  "gameInstruction_Done": "",
+
+  "_resultCategoryLabels": {
+    "description": "Result screen category labels"
+  },
+  "result_category_1": "Place",
+  "result_category_2": "Person",
+  "result_category_3": "Food",
+  "result_category_4": "Famous thing",
+
+  "_resultCategoryComparisons": {
+    "description": "Result screen category comparison messages"
+  },
+  "result_category_weak": " is weak.",
+  "result_category_better": " is better.",
+  "result_category_good": " is the best.",
+  "result_category_balance_good": "",
+  "result_category_balance_normal": "",
+
+  "_shareMessage": {
+    "description": "Share message"
+  },
+  "share_message": "",
+
+  "_appCredit": {
+    "description": "Credit information"
+  },
+  "app_credit": "Gokigen Project\nWeb: \"http://sfjp.jp/projects/gokigen/wiki/Okaken\""
+}

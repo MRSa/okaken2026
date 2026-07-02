@@ -1,0 +1,71 @@
+{
+  "@@locale": "ja",
+  "appTitle": "桃太郎からの挑戦状",
+  "aboutApp": "アプリについて",
+  "shareContent": "共有…",
+
+  "_appDescription": {
+    "description": "アプリケーションの説明"
+  },
+  "title_startInformation": "スタート！",
+  "title_btnInstruction": "操作方法",
+  "game_readyInformation": "準備はいい？",
+  "game_goInformation": "いくよ！",
+  "game_finishInformation": "終了！",
+  "game_showDetailInformation": "もっと詳しく…",
+  "game_score": "スコア：",
+  "game_pts": "点",
+
+  "_resultTitle": {
+    "description": "結果画面のタイトル"
+  },
+  "result_title": "結果",
+  "detail_answertime": "回答時間：",
+  "detail_unit_answertime": "秒",
+  "detail_message_to_show": "********",
+  "detail_message_url": "参考URL：",
+  "detail_title_answertime": "回答時間",
+
+  "_gameInstruction_Start": {
+    "description": "ゲームの説明開始"
+  },
+  "gameInstruction_001": "こんにちは！ももたろだよ。このアプリを紹介するね。",
+  "gameInstruction_002": "問題が表示されるから、岡山で最も関係の深い言葉をえらんでね。",
+  "gameInstruction_003": "岡山で最も関係の深い言葉をえらぶんだよ。",
+  "gameInstruction_004": "正解をえらんでね。",
+  "gameInstruction_005": "がんばって！",
+  "gameInstruction_006": "そのあと、あなたの岡山リョコウ結果を表示するよ！",
+  "gameInstruction_007": "いい结果を期待してるよ！",
+  "gameInstruction_Done": "",
+
+  "_resultCategoryLabels": {
+    "description": "結果画面のカテゴリラベル"
+  },
+  "result_category_1": "土地",
+  "result_category_2": "人物",
+  "result_category_3": "食べ物",
+  "result_category_4": "銘品その他",
+
+  "_resultCategoryComparisons": {
+    "description": "結果画面のカテゴリ比較メッセージ"
+  },
+  "result_category_weak": "が弱いよ。",
+  "result_category_better": "は↑の方がいいかもね。",
+  "result_category_good": "が最も得意だね！",
+  "result_category_balance_good": "",
+  "result_category_balance_normal": "",
+
+  "_shareMessage": {
+    "description": "共有メッセージ"
+  },
+  "share_message": "",
+
+  "_appCredit": {
+    "description": "クレジット情報"
+  },
+  "app_credit": "Gokigen Project\nウェブサイト: \"http://sfjp.jp/projects/gokigen/wiki/Okaken\"",
+
+  "@app_credit": {
+    "placeholders": {}
+  }
+}
