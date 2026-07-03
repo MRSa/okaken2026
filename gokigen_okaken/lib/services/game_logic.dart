@@ -253,12 +253,11 @@ class GameLogic {
 
     String messageToShow = '';
 
-    // 最大と最小の差が0.1以下の場合、バランス判定
+    // 最大と最小の差が0.1以下の場合、バランス判定（追加メッセージとして連結）
     if ((maxScore - minScore) < 0.10) {
       if (maxScore > 0.85) {
         // 良い方向でバランスが取れている
         messageToShow = messageToShow + (balanceGoodLabel ?? '');
-        return messageToShow;
       } else {
         messageToShow = messageToShow + (balanceNormalLabel ?? '');
       }
@@ -280,7 +279,7 @@ class GameLogic {
       messageToShow = messageToShow + '$strongCatLabel${betterLabel ?? ''}';
     }
 
-    // baseMessageを追加して完成
+    // baseMessage（result_summary_XX）を常に追加して完成
     if (messageToShow.isNotEmpty) {
       messageToShow = messageToShow + '　' + baseMessage;
     } else {

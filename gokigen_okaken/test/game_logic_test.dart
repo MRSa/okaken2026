@@ -12,6 +12,7 @@ void main() {
           isCorrect: true,
           answerTime: Duration(seconds: 5),
           answeredAt: DateTime.now(),
+          category: 1,
         ),
       ];
 
@@ -29,6 +30,7 @@ void main() {
           isCorrect: false,
           answerTime: Duration(seconds: 5),
           answeredAt: DateTime.now(),
+          category: 1,
         ),
       ];
 
@@ -52,6 +54,7 @@ void main() {
           isCorrect: true,
           answerTime: Duration(seconds: 5),
           answeredAt: DateTime.now(),
+          category: 1,
         ),
         GameAnswer(
           question: const Question(id: 2, category: 1, questionText: 'テスト2', correctAnswer: '岡山駅', hints: ['A', 'B', 'C']),
@@ -59,6 +62,7 @@ void main() {
           isCorrect: false,
           answerTime: Duration(seconds: 5),
           answeredAt: DateTime.now(),
+          category: 1,
         ),
       ];
 
@@ -299,6 +303,7 @@ void main() {
         isCorrect: true,
         answerTime: Duration(seconds: 5),
         answeredAt: DateTime(2024, 1, 1),
+        category: 1,
       );
 
       final json = answer.toJson();

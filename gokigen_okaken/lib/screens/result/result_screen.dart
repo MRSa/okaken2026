@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../blocs/game_bloc.dart';
 import '../../models/question.dart';
 import '../../services/game_logic.dart';
+import '../../widgets/detail_dialog.dart';
 
 /// 結果画面（レーダーチャート + 詳細回答一覧）
 class ResultScreen extends StatelessWidget {
@@ -48,7 +49,7 @@ class ResultScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       _buildCategoryDetails(result.categoryScores),
                       const SizedBox(height: 16),
-                      _buildAnswerList(bloc.answers),
+                      _buildAnswerList(context, bloc.answers),
                       const SizedBox(height: 24),
                     ],
                   ),
@@ -229,44 +230,50 @@ class ResultScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAnswerList(List<GameAnswer> answers) {
+  Widget _buildAnswerList(BuildContext context, List<GameAnswer> answers) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('回答一覧', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 12),
-        ...answers.asMap().entries.map((entry) => _buildAnswerItem(entry.value, entry.key)),
+        ...answers.asMap().entries.map((entry) => _buildAnswerItem(context, entry.value, entry.key)),
       ]),
     );
   }
 
-  Widget _buildAnswerItem(GameAnswer answer, int index) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8), padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: answer.isCorrect ? Colors.green.shade50 : Colors.red.shade50,
-        borderRadius: BorderRadius.circular(8), border: Border.all(color: answer.isCorrect ? Colors.green.shade200 : Colors.red.shade200),
+  Widget _buildAnswerItem(BuildContext context, GameAnswer answer, int index) {
+    return GestureDetector(
+      onTap: () => showDialog<void>(
+        context: context,
+        builder: (dialogContext) => DetailDialog(answer: answer),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(answer.isCorrect ? Icons.check_circle : Icons.cancel, size: 18, color: answer.isCorrect ? Colors.green : Colors.red),
-          const SizedBox(width: 8), Text('第${index + 1}問', style: TextStyle(fontWeight: FontWeight.w600)),
-        ]),
-        const SizedBox(height: 4),
-        Text(answer.question.questionText, style: TextStyle(fontSize: 13), maxLines: 2, overflow: TextOverflow.ellipsis),
-        const SizedBox(height: 4),
-        Row(children: [
-          Icon(Icons.pets, size: 14, color: Colors.grey.shade600), const SizedBox(width: 4),
-          Text('正解: ${answer.question.correctAnswer}', style: TextStyle(fontSize: 12, color: Colors.green.shade700)),
-        ]),
-        if (!answer.isCorrect) ...[
-          const SizedBox(height: 2), Row(children: [
-            Icon(Icons.close, size: 14, color: Colors.grey.shade600), const SizedBox(width: 4),
-            Text('あなたの回答: ${answer.selectedAnswer}', style: TextStyle(fontSize: 12, color: Colors.red.shade700)),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 8), padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: answer.isCorrect ? Colors.green.shade50 : Colors.red.shade50,
+          borderRadius: BorderRadius.circular(8), border: Border.all(color: answer.isCorrect ? Colors.green.shade200 : Colors.red.shade200),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(answer.isCorrect ? Icons.check_circle : Icons.cancel, size: 18, color: answer.isCorrect ? Colors.green : Colors.red),
+            const SizedBox(width: 8), Text('第${index + 1}問', style: TextStyle(fontWeight: FontWeight.w600)),
           ]),
-        ],
-      ]),
+          const SizedBox(height: 4),
+          Text(answer.question.questionText, style: TextStyle(fontSize: 13), maxLines: 2, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 4),
+          Row(children: [
+            Icon(Icons.pets, size: 14, color: Colors.grey.shade600), const SizedBox(width: 4),
+            Text('正解: ${answer.question.correctAnswer}', style: TextStyle(fontSize: 12, color: Colors.green.shade700)),
+          ]),
+          if (!answer.isCorrect) ...[
+            const SizedBox(height: 2), Row(children: [
+              Icon(Icons.close, size: 14, color: Colors.grey.shade600), const SizedBox(width: 4),
+              Text('あなたの回答: ${answer.selectedAnswer}', style: TextStyle(fontSize: 12, color: Colors.red.shade700)),
+            ]),
+          ],
+        ]),
+      ),
     );
   }
 

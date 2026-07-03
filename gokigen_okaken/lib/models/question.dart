@@ -125,6 +125,7 @@ class GameAnswer {
   final bool isCorrect;
   final Duration answerTime;
   final DateTime answeredAt;
+  final int category;
 
   const GameAnswer({
     required this.question,
@@ -132,18 +133,21 @@ class GameAnswer {
     required this.isCorrect,
     required this.answerTime,
     required this.answeredAt,
+    required this.category,
   });
 
   /// JSONからGameAnswerを生成
   factory GameAnswer.fromJson(Map<String, dynamic> json) {
+    final question = Question.fromJson(json['question'] as Map<String, dynamic>);
     return GameAnswer(
-      question: Question.fromJson(json['question'] as Map<String, dynamic>),
+      question: question,
       selectedAnswer: json['selectedAnswer'] as String,
       isCorrect: json['isCorrect'] as bool,
       answerTime: Duration(milliseconds: json['answerTimeMs'] as int),
       answeredAt: DateTime.fromMillisecondsSinceEpoch(
         json['answeredAt'] as int,
       ),
+      category: question.category,
     );
   }
 

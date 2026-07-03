@@ -34,8 +34,8 @@ class GameBloc with ChangeNotifier {
   /// 9個の桃の状態（3x3グリッド、各セルに回答テキストと正解フラグ）
   List<PeachCellState> _peachCells = List.filled(9, PeachCellState.empty);
 
-  /// 全体タイマー定数
-  static const int overallGameDurationSeconds = 60; // 全体タイマー（60秒に延長）
+  /// 全体タイマー定数（オリジナルAndroidアプリ準拠: 25秒）
+  static const int overallGameDurationSeconds = 25; // 全体タイマー（25秒）
   static const int perQuestionDurationSeconds = 30;  // 1問あたりの制限時間
 
   Duration _timeRemaining = const Duration(seconds: overallGameDurationSeconds);
@@ -255,6 +255,7 @@ class GameBloc with ChangeNotifier {
       isCorrect: isCorrect,
       answerTime: Duration.zero,
       answeredAt: DateTime.now(),
+      category: _currentQuestion!.category,
     ));
 
     // この桃を回答済みとしてマーク
@@ -328,12 +329,14 @@ class GameBloc with ChangeNotifier {
     // タイムアウトで終了した場合、未回答は不正解として扱う
     for (int i = 0; i < 9; i++) {
       if (_peachCells[i].isAnswered == null) {
+        final q = _currentQuestion ?? _questionPool.first;
         _answers.add(GameAnswer(
-          question: _currentQuestion ?? _questionPool.first,
+          question: q,
           selectedAnswer: '',
           isCorrect: false,
           answerTime: Duration.zero,
           answeredAt: DateTime.now(),
+          category: q.category,
         ));
       }
     }

@@ -6,6 +6,7 @@ import 'blocs/game_bloc.dart';
 import 'screens/home/home_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const OkakenApp());
 }
 
