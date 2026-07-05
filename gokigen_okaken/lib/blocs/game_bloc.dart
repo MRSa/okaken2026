@@ -51,8 +51,12 @@ class GameBloc with ChangeNotifier {
   // レベル（ももたろ画像、元のAndroidアプリと同様のレベルシステム）
   int _currentLevel = 3;
 
+  /// 実際に出題した質問数（タイムアウト時の未回答追加範囲を制御する）
+  int _shownQuestionCount = 0;
+
   /// 回答済みかどうかのセット（どの桃が既にタップされたか）
   Set<int> _answeredPositions = {};
+
 
   // READY/GO ステップのタイミング
   Duration _readyTimer = Duration.zero;
@@ -118,28 +122,42 @@ class GameBloc with ChangeNotifier {
 
     // カテゴリごとにシャッフルしたリストから、ラウンドロビンで交互に出題（最大9問）
     final orderedQuestions = <Question>[];
-    int cat1Idx = 0, cat2Idx = 0, cat3Idx = 0, cat4Idx = 0;
-    int cat1Size = questionsByCategory[1]?.length ?? 0;
-    int cat2Size = questionsByCategory[2]?.length ?? 0;
-    int cat3Size = questionsByCategory[3]?.length ?? 0;
-    int cat4Size = questionsByCategory[4]?.length ?? 0;
 
-    while (orderedQuestions.length < 9 &&
-        (cat1Idx < cat1Size || cat2Idx < cat2Size || cat3Idx < cat3Size || cat4Idx < cat4Size)) {
-      if (cat1Idx < cat1Size) {
-        orderedQuestions.add(questionsByCategory[1]![cat1Idx++]);
+    // 各カテゴリのインデックスとサイズを管理する配列
+    final catIndices = <int>[0, 0, 0, 0];
+    final catSizes = Category.categoryIds.map((catId) => questionsByCategory[catId]?.length ?? 0).toList();
+
+    // ラウンドロビンで最大9問出題（重複なし）
+    while (orderedQuestions.length < 9) {
+      bool allExhausted = true;
+      for (int i = 0; i < 4 && orderedQuestions.length < 9; i++) {
+        if (catIndices[i] < catSizes[i]) {
+          allExhausted = false;
+          final catId = Category.categoryIds[i];
+          orderedQuestions.add(questionsByCategory[catId]![catIndices[i]++]);
+        }
       }
-      if (cat2Idx < cat2Size) {
-        orderedQuestions.add(questionsByCategory[2]![cat2Idx++]);
+      if (allExhausted) break; // 全カテゴリの質問を使い切った
+    }
+
+    // 9問に満たない場合、各カテゴリから残りの未使用質問を収集して追加
+    if (orderedQuestions.length < 9) {
+      final remaining = <Question>[];
+      for (int i = 0; i < 4; i++) {
+        final catId = Category.categoryIds[i];
+        while (catIndices[i] < catSizes[i]) {
+          remaining.add(questionsByCategory[catId]![catIndices[i]++]);
+        }
       }
-      if (cat3Idx < cat3Size) {
-        orderedQuestions.add(questionsByCategory[3]![cat3Idx++]);
-      }
-      if (cat4Idx < cat4Size) {
-        orderedQuestions.add(questionsByCategory[4]![cat4Idx++]);
+      // シャッフルして追加（カテゴリの偏りを減らす）
+      remaining.shuffle(_rng);
+      for (final q in remaining) {
+        if (orderedQuestions.length >= 9) break;
+        orderedQuestions.add(q);
       }
     }
 
+    // 全質問数(9未満)ですべて出題（残りは未回答として扱う）
     // ゲーム状態リセット
     _comboCount = 0;
     _previousAnswerIsCorrect = false;
@@ -150,6 +168,7 @@ class GameBloc with ChangeNotifier {
     _answers = [];
     _result = null;
     _answeredPositions = {};
+    _shownQuestionCount = orderedQuestions.length; // 出題数を記録
 
     // 最初の9問を出題（元のAndroidアプリのNUMBER_OF_QUESTIONS=9に合わせる）
     // 問題数(9)と全問題リスト(_questions)を保存して、回答後の再生成で使う
@@ -278,12 +297,7 @@ class GameBloc with ChangeNotifier {
         final nextQIdx = _answers.length % totalQuestions;
         _currentQuestion = _questionPool[nextQIdx];
 
-        // 未回答の桃をクリアして再生成
-        for (int i = 0; i < 9; i++) {
-          if (_peachCells[i].isAnswered == null) {
-            _peachCells[i] = PeachCellState.empty;
-          }
-        }
+        // 新しい桃の配置を再生成する（既存の桃は上書きされるため、クリア不要）
         _regeneratePeachesForNewQuestion();
       } else {
         // 全問題終了（残りの未回答も不正解として追加）
@@ -326,19 +340,19 @@ class GameBloc with ChangeNotifier {
 
   /// ゲームを終了する
   void finishGame() {
-    // タイムアウトで終了した場合、未回答は不正解として扱う
-    for (int i = 0; i < 9; i++) {
-      if (_peachCells[i].isAnswered == null) {
-        final q = _currentQuestion ?? _questionPool.first;
-        _answers.add(GameAnswer(
-          question: q,
-          selectedAnswer: '',
-          isCorrect: false,
-          answerTime: Duration.zero,
-          answeredAt: DateTime.now(),
-          category: q.category,
-        ));
-      }
+    // 実際に出題された質問の数だけ回答を確保する。
+    // 既に回答済み: _answers.length 件（index 0 ~ _answers.length - 1）
+    // 未回答の質問: index _answers.length ~ _shownQuestionCount - 1
+    for (int i = _answers.length; i < _shownQuestionCount; i++) {
+      final q = _questionPool[i];
+      _answers.add(GameAnswer(
+        question: q,
+        selectedAnswer: '',
+        isCorrect: false,
+        answerTime: Duration.zero,
+        answeredAt: DateTime.now(),
+        category: q.category,
+      ));
     }
 
     // カテゴリ別スコアを計算（全カテゴリ0の場合も考慮）
@@ -426,6 +440,7 @@ class GameBloc with ChangeNotifier {
     _timeRemaining = const Duration(seconds: overallGameDurationSeconds);
     _answers = [];
     _result = null;
+    _shownQuestionCount = 0;
     notifyListeners();
   }
 

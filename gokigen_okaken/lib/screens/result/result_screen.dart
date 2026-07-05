@@ -71,12 +71,6 @@ class ResultScreen extends StatelessWidget {
             icon: Icon(Icons.arrow_back, color: Colors.orange.shade700),
             onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst),
           ),
-          const Spacer(),
-          TextButton.icon(
-            icon: Icon(Icons.share_outlined, size: 18),
-            label: const Text('共有'),
-            onPressed: () {},
-          ),
         ],
       ),
     );
@@ -91,13 +85,18 @@ class ResultScreen extends StatelessWidget {
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text('カテゴリ別スコア', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
-          SizedBox(
-            height: 250,
-            child: CustomPaint(painter: RadarChartPainter(categoryScores: categoryScores)),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              return SizedBox(
+                width: constraints.maxWidth,
+                height: 250,
+                child: CustomPaint(painter: RadarChartPainter(categoryScores: categoryScores)),
+              );
+            },
           ),
         ],
       ),
@@ -293,7 +292,7 @@ class RadarChartPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final centerX = size.width / 2;
     final centerY = size.height / 2;
-    final radius = math.min(centerX, centerY) * 0.8;
+    final radius = math.min(size.width, size.height) * 0.35;
     const numAxes = 4;
     final angleStep = (2 * math.pi) / numAxes;
     final startAngle = -math.pi / 2;

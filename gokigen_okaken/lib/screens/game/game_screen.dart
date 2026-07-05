@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../blocs/game_bloc.dart';
+import '../result/result_screen.dart';
 
 /// ゲームプレイ画面（桃グリッド + タイマー）— もぐらたたきゲーム仕様
 class GameScreen extends StatefulWidget {
@@ -30,13 +31,36 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
     _isListening = true;
     // Initial check on mount
     _updateTimerForStatus(bloc.status);
+
+    // Add one-time listener for finished status to avoid timer race condition
+    if (bloc.status == GameScreenStatus.finished) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_isListening && mounted) {
+          _navigateToResultScreen(context);
+        }
+      });
+    }
   }
 
   void _onStatusChanged() {
     if (!mounted) return;
     final bloc = context.read<GameBloc>();
     _updateTimerForStatus(bloc.status);
+
+    // Navigate to ResultScreen when finished (one-time via post frame callback)
+    if (bloc.status == GameScreenStatus.finished && !_hasNavigatedToResult) {
+      _hasNavigatedToResult = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_isListening && mounted) {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const ResultScreen()),
+          );
+        }
+      });
+    }
   }
+
+  bool _hasNavigatedToResult = false;
 
   void _updateTimerForStatus(GameScreenStatus status) {
     _timer?.cancel();
@@ -84,11 +108,17 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
       final bloc = context.read<GameBloc>();
       bloc.updateTimers();
 
-      // finished ステータスになったらタイマー停止
+      // finished ステータスになったらタイマー停止（遷移は listener で行う）
       if (bloc.status == GameScreenStatus.finished) {
         timer.cancel();
       }
     });
+  }
+
+  void _navigateToResultScreen(BuildContext context) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const ResultScreen()),
+    );
   }
 
   @override
@@ -110,6 +140,7 @@ class _GameScreenState extends State<GameScreen> with SingleTickerProviderStateM
       case GameScreenStatus.playing:
         return _buildPlayingScreen(context, bloc);
       case GameScreenStatus.finished:
+        // ResultScreen に遷移済みなので、フォールバックとして簡易画面を表示
         return _buildFinishedScreen(bloc);
     }
   }
