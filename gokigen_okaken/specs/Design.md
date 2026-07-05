@@ -45,6 +45,8 @@
 │  │ calculateResult()                        │    │
 │  │ getCategoryAccuracy()                    │    │
 │  │ getResultMessage()                       │    │
+│  │ analysisResult()                         │    │
+│  │ getRadarChartData()                      │    │
 │  └─────────────────────────────────────────┘    │
 ├─────────────────────────────────────────────────┤
 │            データ層 (JSONファイル)                │
@@ -87,13 +89,14 @@ class GameAnswer {
   final bool isCorrect;      // 正解判定
   final Duration answerTime; // 回答にかかった時間
   final DateTime answeredAt; // 回答日時
+  final int category;        // カテゴリ番号（直接参照用）
 }
 ```
 
 #### GameResult（結果）
 ```dart
 class GameResult {
-  final int level;                    // レベル (0-9)
+  final int level;                    // レベル (0-9) ※0=最高性能、9=最低性能
   final Map<int, double> categoryScores; // カテゴリ別スコア (カテゴリID → 正解率)
   final List<GameAnswer> answers;     // 回答一覧
 }
@@ -108,6 +111,19 @@ class Category {
     Category(id: 3, nameJa: '食べ物', nameEn: 'Food'),
     Category(id: 4, nameJa: '銘品その他', nameEn: 'Famous thing'),
   ];
+
+  static const List<int> categoryIds = [1, 2, 3, 4];
+}
+```
+
+#### PeachCellState（桃グリッドの状態）
+```dart
+class PeachCellState {
+  final bool? isAnswered;   // null=未回答, true=正解, false=不正解
+  final String answerText;  // 表示された回答テキスト
+  final bool isCorrect;     // これが正解かどうか
+
+  static const PeachCellState empty = PeachCellState(isAnswered: null, answerText: '', isCorrect: false);
 }
 ```
 
@@ -153,7 +169,7 @@ class Category {
 ```
 [ホーム画面] ──(ゲーム開始)──→ [ゲーム画面] ──(終了)──→ [結果画面]
      │                              │                        │
-     ├──(問題管理)────────────────→ [問題管理画面]           │
+     ├──(認証後)────────────────────→ [問題管理画面]           │
      │                                                              │
      ←────────────────────────────────────────────────────────────┘
 ```
@@ -161,7 +177,7 @@ class Category {
 #### 4.1.2 コンポーネント構成
 | Widget名 | 役割 | 配置位置 |
 |----------|------|---------|
-| `Container` (gradient) | グラデーション背景 | Scaffold.body |
+| `Container` (gradient) | グラデーション背景（オレンジ→白→ブルー） | Scaffold.body |
 | `_buildHeader()` | ヘッダー（情報ボタン、言語切替） | SafeArea内上部 |
 | `Column` (中央) | ももたろアイコン + タイトル | 画面中央部 |
 | `_buildButtons()` | ボタン群（開始、操作方法、問題管理） | 画面下部 |
@@ -170,28 +186,42 @@ class Category {
 
 #### 4.2.1 ステート遷移図
 ```
-[Idle] ──(startGameFromReady)──→ [Playing] ──(finishGame)──→ [Finished]
-   │                                │                              │
-   │←──────── (resetGame) ←────────┘                              │
-   │                                                                 │
-   └──── (showInstructions) → [Instruction Mode]                    │
-                                      │                             │
-                                      └──── (nextInstruction) ──────┘
+[Idle] ──(startGame)──→ [Ready] ──(1.5秒後)──→ [Go] ──(0.75秒後)──→ [Playing] ──(finishGame)──→ [Finished]
+   │                          │                     │                      │                              │
+   │←──────── (resetGame) ←──┘                     │                      │                              │
+   │                                                 │                      │                              │
+   └──── (showInstructions) → [Instruction Mode]     │                      │                              │
+                                        │             │                      │                              │
+                                        └─────────────┘                      │
+                                                                             │
+                                                                             └──→ (resetGame) ←── [Finished]
 ```
 
 #### 4.2.2 ステート定義
 | ステート | 説明 | 表示内容 |
 |----------|------|---------|
 | `idle` | ゲーム準備中 | ローディングスピナー |
-| `ready` | 準備確認画面 | 「準備はいい？」+ スタートボタン |
+| `ready` | 準備確認画面（READY） | 「準備はいい？」+ スタートボタン（1.5秒後にGOに自動遷移） |
+| `go` | GO表示中 | 「いくよ！」表示（0.75秒後にPLAYINGに自動遷移） |
 | `playing` | ゲームプレイ中 | 桃グリッド + タイマー + スコア |
 | `finished` | ゲーム終了 | 結果画面への遷移 |
 
-#### 4.2.3 桃グリッド設計（3×4）
-- **サイズ**: 横3列 × 縦4行 = 12個のセル
+#### 4.2.3 桃グリッド設計（3×3）
+- **サイズ**: 横3列 × 縦3行 = 9個のセル
 - **各セル**: 桃型円形ボタン（アイコン + 問題ID番号）
 - **選択状態**: 現在選択中の桃をオレンジ色でハイライト
-- **タップ動作**: セルタップ → 問題詳細表示 → 選択肢から回答
+- **タップ動作**: セルタップ → 正解判定 → ○×表示（500ms）→ 次の問題へ自動遷移
+
+##### 桃グリッド配置ロジック
+1. `_currentQuestion.correctAnswer` をランダムな位置に配置（正解セル）
+2. `answerOptions[1..4]`（ヒント3つ）を残り8箇所にシャッフルして配置
+3. 選択肢が足りない場合はヒントの末尾から先頭までループ
+
+#### 4.2.4 問題プール管理
+- **出題数**: 最大9問（既存Androidアプリ準拠: `NUMBER_OF_QUESTIONS=9`）
+- **シャッフル方法**: カテゴリごとに独立に250回シャッフル
+- **出題順序**: ラウンドロビン方式で交互に出題（各カテゴリから順番に取り出す）
+- **未回答処理**: 全問題解答後、残りの未回答も不正解として追加
 
 ### 4.3 結果画面（ResultScreen）
 
@@ -202,7 +232,7 @@ class Category {
 | `_buildRadarChart()` | レーダーチャート | カテゴリ別スコア可視化 |
 | `_buildScoreSummary()` | スコアサマリー | レベル + 正解数 + メッセージ |
 | `_buildCategoryDetails()` | カテゴリ詳細 | プログレスバー表示 |
-| `_buildAnswerList()` | 回答一覧 | 全問題の回答状況 |
+| `_buildAnswerList()` | 回答一覧 | 全問題の回答状況（○×表示） |
 
 ### 4.4 レーダーチャート設計（RadarChartPainter）
 
@@ -227,20 +257,37 @@ y = centerY + radius * score * sin(angle)
 
 ### 5.1 ゲームロジック（GameLogic）
 
-#### 5.1.1 レベル計算アルゴリズム
+#### 5.1.1 レベル計算アルゴリズム（既存Androidアプリ準拠）
+
+**注意**: プログラム上、レベル番号は逆転している。レベル0が最高性能、レベル9が最低性能を表す。
+
 ```dart
 int calculateLevel(double correctRate):
-  if (correctRate >= 1.0) → Level 9
-  else if (correctRate >= 0.85) → Level 8
-  else if (correctRate >= 0.75) → Level 7
-  else if (correctRate >= 0.65) → Level 6
-  else if (correctRate >= 0.55) → Level 5
-  else if (correctRate >= 0.45) → Level 4
-  else if (correctRate >= 0.35) → Level 3
-  else if (correctRate >= 0.25) → Level 2
-  else if (correctRate >= 0.15) → Level 1
+  if (correctRate < 0.1) → Level 9
+  else if (correctRate < 0.15) → Level 8
+  else if (correctRate < 0.2) → Level 7
+  else if (correctRate < 0.3) → Level 6
+  else if (correctRate < 0.4) → Level 5
+  else if (correctRate < 0.6) → Level 4
+  else if (correctRate < 0.7) → Level 3
+  else if (correctRate < 0.8) → Level 2
+  else if (correctRate < 0.95) → Level 1
   else → Level 0
 ```
+
+##### レベル計算表（プログラム動作に基づく）
+| 正解率 | レベル | 説明 |
+|--------|--------|------|
+| 100% (=1.0) | 0 | 最高レベル（満点） |
+| 95〜99% (≥0.95) | 1 | ほぼ完璧 |
+| 85〜94% (≥0.85) | 2 | とても良い |
+| 75〜84% (≥0.75) | 3 | 良い |
+| 65〜74% (≥0.65) | 4 | まあまあのレベル |
+| 60〜64% (≥0.6) | 5 | 少し下がる |
+| 55〜59% (≥0.55) | 6 | 中級者 |
+| 50〜54% (≥0.5) | 7 | もう少し |
+| 45〜49% (≥0.45) | 8 | 頑張ろう |
+| 0〜44% (<0.45) | 9 | 最低レベル（全問不正解時） |
 
 #### 5.1.2 カテゴリ別スコア計算
 ```dart
@@ -254,53 +301,103 @@ Map<int, double> getCategoryAccuracy(List<GameAnswer> answers):
       accuracy[categoryId] = 0.0
 ```
 
+#### 5.1.3 コマシステム（連続正解/不正合判定）
+```dart
+void updateAnswerStatus(bool isCorrect):
+  if (previousAnswerIsCorrect == false && !isCorrect):
+    // 間違いが連続した
+    comboCount++
+    maxWrongCombo = max(maxWrongCombo, comboCount)
+    currentLevel = min(9, currentLevel + 1)
+
+  else if (previousAnswerIsCorrect == true && isCorrect):
+    // 正解が連続した
+    comboCount++
+    maxCorrectCombo = max(maxCorrectCombo, comboCount)
+    currentLevel = max(0, currentLevel - 1)
+
+  else:
+    // 切り替わった場合、コンボリセット
+    comboCount = 0
+    currentLevel = isCorrect ? 3 : 4
+
+  previousAnswerIsCorrect = isCorrect
+```
+
+##### コマシステム関連変数
+| 変数名 | 型 | 説明 |
+|--------|-----|------|
+| `_comboCount` | int | 現在の連続正解/不正解カウント |
+| `_previousAnswerIsCorrect` | bool | 前問が正解だったかどうか |
+| `_maxWrongCombo` | int | 最大連続不正解数（記録用） |
+| `_maxCorrectCombo` | int | 最大連続正解数（記録用） |
+| `_currentLevel` | int | 現在のレベル（0〜9、初期値: 3） |
+
+#### 5.1.4 結果メッセージ分析（analysisResult）
+```dart
+String analysisResult({
+  required List<double> scores,           // [全体スコア, カテゴリ1, カテゴリ2, カテゴリ3, カテゴリ4]
+  required Map<String, String> resultMessages, // result_summary_XX → メッセージ
+  required Map<int, String> categoryLabels,    // カテゴリID → ラベル名
+}):
+
+  // スコア閾値に基づいて result_summary のリソースキーを決定（0.00〜0.995、32段階）
+  // 最大・最小のカテゴリスコアを取得し、差が0.1以下の場合バランス判定
+  // 最小カテゴリが0.40未満 → 弱い分野メッセージ追加
+  // 最大カテゴリが0.99超 → 得意な分野メッセージ追加
+```
+
 ### 5.2 ゲームフロー（詳細）
 
 #### 5.2.1 ゲーム開始フロー
 ```
 1. ホーム画面で「ゲーム開始」ボタンタップ
    ↓
-2. GameBloc.startGame() 呼出
+2. GameBloc.startGame() 呼出（非同期処理）
    - JSONファイルから全問題ロード
-   - 問題をシャッフル
-   - スtatusを idle に設定
+   - カテゴリ別に問題を分類
+   - カテゴリごとにシャッフル（250回）
+   - ラウンドロビン方式で最大9問を交互に出題
+   - _questionPool に出題対象の質問を保存
+   - status を ready に設定
    ↓
 3. ゲーム画面に遷移（Consumer<GameBloc>）
-   - idle状態 → ローディング表示
+   - ready状態 → 「準備はいい？」表示
    ↓
-4. ロード完了後、説明画面を表示
-   - showInstructions() で最初のステップを表示
+4. updateTimers() で100msごとにタイマー更新
+   - READY → GO 遷移: 1.5秒後
+   - GO → PLAYING 遷移: 0.75秒後（合計2.25秒）
    ↓
-5. ユーザーが「次へ」をタップ
-   - nextInstruction() で次のステップへ
-   - 6ステップ終了 → ready状態に遷移
-   ↓
-6. 「準備はいい？」確認画面でスタートボタンタップ
-   - startGameFromReady() でplaying状態に遷移
+5. playing状態になるとゲーム開始
    - タイマー起動（25秒カウントダウン）
 ```
 
 #### 5.2.2 ゲームプレイフロー
 ```
-1. 桃グリッドから問題を選択
+1. 桃グリッドから問題を選択（9個の桃からタップ）
    ↓
-2. 回答オーバーレイ表示（問題文 + 4つの選択肢）
+2. tapPeach(index) を呼出
+   - indexが未回答か確認（_answeredPositionsに含まれていないか）
+   - _status == playing か確認
    ↓
-3. 選択肢をタップして回答
-   - submitAnswer(selectedAnswer, answerTime) 呼出
-   - 正解判定: selectedAnswer == question.correctAnswer
-   - GameAnswerオブジェクト生成・蓄積
+3. 正解判定: cell.isCorrect == true ? → 正解、false → 不正合
+   - _updateAnswerStatus(isCorrect) でコマシステム更新
+   - GameAnswerオブジェクト生成・蓄積（answerTime=Duration.zero）
+   - この桃を回答済みとしてマーク（_answeredPositions.add）
    ↓
-4. 次の問題へ自動遷移（現在の桃グリッドから）
+4. ○×表示（500ms間）
    ↓
-5. タイマー切れ または 全問題解答 → finishGame()
+5. 次の問題へ自動遷移（ラウンドロビン方式）
+   - 回答済み数 < 出題数 → _currentQuestion を次の質問に設定し桃グリッド再生成
+   - 回答済み数 >= 出題数 → finishGame() を呼出
 ```
 
 #### 5.2.3 ゲーム終了フロー
 ```
-1. finishGame() 呼出
+1. finishGame() 呼出（タイムアップ or 全問題解答時）
+   - 未回答の質問も不正解として追加（_shownQuestionCountまで）
    - カテゴリ別スコア計算
-   - レベル判定
+   - レベル判定（正答率に基づく）
    - GameResultオブジェクト生成
    ↓
 2. statusを finished に設定
@@ -336,19 +433,37 @@ importFromCsv(csvContent):
 | 状態変数 | 型 | 初期値 | 説明 |
 |----------|-----|--------|------|
 | `_status` | GameScreenStatus | idle | ゲーム画面の状態 |
-| `_questions` | List<Question> | [] | 全問題リスト（シャッフル済み） |
-| `_currentQuestionIndex` | int | 0 | 現在選択中の問題インデックス |
-| `_timeRemaining` | Duration | 25秒 | タイマー残り時間 |
+| `_questions` | List<Question> | [] | 全問題リスト（データベースから取得） |
+| `_questionPool` | List<Question> | [] | 出題対象の最大9問 |
+| `_currentQuestion` | Question? | null | 現在出題中の1つのQuestion |
+| `_peachCells` | List<PeachCellState> | 9個の空セル | 各桃セルの状態（3×3グリッド） |
+| `_timeRemaining` | Duration | 25秒 | タイマー残り時間（全体タイマー） |
 | `_answers` | List<GameAnswer> | [] | 回答履歴 |
 | `_result` | GameResult? | null | ゲーム結果（終了時） |
+| `_comboCount` | int | 0 | 現在のコンボカウント |
+| `_previousAnswerIsCorrect` | bool | false | 前問が正解だったか |
+| `_maxWrongCombo` | int | 0 | 最大連続不正解数 |
+| `_maxCorrectCombo` | int | 0 | 最大連続正解数 |
+| `_currentLevel` | int | 3 | 現在のレベル（0〜9） |
+| `_shownQuestionCount` | int | 0 | 実際に出題した質問数 |
+| `_answeredPositions` | Set<int> | {} | 回答済み桃の位置 |
 
-### 6.2 状態遷移表
+### 6.2 タイマー定数
+| 定数名 | 値 | 説明 |
+|--------|-----|------|
+| `overallGameDurationSeconds` | 25秒 | 全体タイマー（既存Androidアプリ準拠） |
+| `perQuestionDurationSeconds` | 30秒 | 1問あたりの制限時間（定義あり、未使用） |
+| `showTitleMs` | 1.5秒 | READY表示時間 |
+| `showReadyMs` | 0.75秒 | GO表示時間 |
+
+### 6.3 状態遷移表
 | トリガー | 現在の状態 | 次の状態 | 操作内容 |
 |----------|-----------|---------|---------|
-| startGame() | idle | idle | 問題ロード + シャッフル |
-| startGameFromReady() | ready | playing | タイマー開始 |
-| submitAnswer() | playing | playing/finished | 回答処理 + 次の問題 or 終了 |
-| advanceTimer() | playing | playing/finished | タイマー更新 + 切れ時終了 |
+| startGame() | idle | ready | 問題ロード + シャッフル + _questionPool設定 |
+| updateTimers() | ready | go | タイマー1.5秒経過で自動遷移 |
+| updateTimers() | go | playing | タイマー0.75秒経過で自動遷移 + 25秒タイマー起動 |
+| tapPeach(index) | playing | playing/finished | 回答処理 + 次の問題 or finishGame() |
+| advanceTimer() | playing | playing/finished | タイマー更新（1秒減算）+ 切れ時finishGame() |
 | finishGame() | playing | finished | スコア計算 + 結果生成 |
 | resetGame() | any | idle | 全状態リセット |
 
@@ -356,18 +471,38 @@ importFromCsv(csvContent):
 
 ### 7.1 ローカライズファイル構成
 ```
-lib/l10n/
-├── app_ja.arb    # 日本語翻訳（デフォルト）
-└── app_en.arb    # 英語翻訳
+lib/
+└── main.dart（AppLocalizations クラス内に実装）
+    ├── loadJapanese()     # 日本語ローカライズデータ
+    └── loadEnglish()      # 英語ローカライズデータ
 ```
 
 ### 7.2 翻訳キー一覧
 | キー | 日本語 | 英語 |
 |------|--------|------|
 | `appTitle` | 桃太郎からの挑戦状 | Okaken - Okayama Quiz Game |
+| `aboutApp` | アプリについて | About |
+| `shareContent` | 共有… | Share... |
+| `title_startInformation` | スタート！ | Touch screen to play! |
+| `title_btnInstruction` | 操作方法 | Instructions |
+| `game_readyInformation` | 準備はいい？ | Ready? |
+| `game_goInformation` | いくよ！ | Go! |
+| `game_finishInformation` | 終了！ | Finish! |
+| `game_showDetailInformation` | もっと詳しく… | Details... |
 | `game_score` | スコア： | Score: |
+| `game_pts` | 点 | pts |
 | `result_title` | 結果 | Result |
-| `gameInstruction_001` | こんにちは！ももたろだよ... | Hello! I'm MOMOTARO... |
+| `detail_answertime` | 回答時間： | Time to answer: |
+| `detail_unit_answertime` | 秒 | sec |
+| `detail_message_to_show` | ******** | ******** |
+| `detail_message_url` | 参考URL： | Ref: |
+| `detail_title_answertime` | 回答時間 | Time to answer |
+| `gameInstruction_001` ~ `gameInstruction_007` | （日本語） | （英語） |
+| `result_category_1` ~ `result_category_4` | カテゴリ名（日本語） | カテゴリ名（英語） |
+| `result_category_weak` | については、ちょっと弱いようですね。 | is weak. |
+| `result_category_better` | については、得意そうですね。 | is better. |
+| `result_category_good` | については、完璧です！ | is the best. |
+| `app_credit` | Gokigen Project... | Gokigen Project... |
 
 ### 7.3 AppLocalizations実装
 - `_localizedStrings` マップに各言語の翻訳を保持
@@ -384,8 +519,8 @@ lib/l10n/
 ### 8.2 テストケース一覧
 | グループ | テスト名 | 期待値 |
 |----------|---------|--------|
-| GameLogic | calculateResult - 全問正解 | レベル9、スコア100% |
-| GameLogic | calculateResult - 全問不正解 | レベル0 |
+| GameLogic | calculateResult - 全問正解 | レベル0、スコア100% |
+| GameLogic | calculateResult - 全問不正解 | レベル9 |
 | GameLogic | calculateResult - 空リスト | レベル0 |
 | GameLogic | getCategoryAccuracy | カテゴリ別正解率 |
 | GameLogic | getRadarChartData | 4要素のデータ配列 |
@@ -407,3 +542,4 @@ lib/l10n/
 | 版数 | 日付 | 変更内容 | 担当 |
 |------|------|---------|------|
 | 1.0.0 | 2026-06-29 | 初版作成 | Cline |
+| 1.1.0 | 2026-07-05 | プログラムとの差異修正: レベル計算ロジックの逆転、グリッドサイズ3×3化、コマシステム追加、READY/GOステップ追加、問題シャッフル方法変更、ローカライズ設計の詳細化、テスト期待値修正 | Cline |
